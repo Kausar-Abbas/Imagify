@@ -6,8 +6,28 @@ const Result = () => {
   const [isImageLoaded, setIsImageLoaded] = useState(true);
   const [loading, setLoading] = useState(false);
 
+  const [input, setInput] = useState("");
+  const onSubmitHandler = async (e) => {
+    e.preventDefault();
+
+    if (!input.trim()) return;
+
+    setLoading(true);
+
+    try {
+      // Temporary simulation of image generation
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+
+      setImage(assets.sample_img_2);
+      setIsImageLoaded(true);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
-    <form className="flex flex-col min-h-[90vh] justify-center items-center">
+    <form className="flex flex-col min-h-[90vh] justify-center items-center" onSubmit={onSubmitHandler}>
       <div>
         <div className="relative">
           <img src={image} alt="" className="max-w-sm rounded" />
@@ -28,6 +48,8 @@ const Result = () => {
             type="text"
             placeholder="Describe what you want to generate"
             className="flex-1 bg-transparent outline-none ml-8 max-sm:w-20"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
           />
 
           <button
