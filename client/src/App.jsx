@@ -1,9 +1,9 @@
-import React from 'react'
-
-const App = () => {
+function App() {
   return (
-    <div>
-      
+    <div className="min-h-screen flex items-center justify-center bg-gray-900">
+      <h1 className="text-5xl font-bold text-blue-400">
+        Hello Tailwind CSS!
+      </h1>
     </div>
   )
 }
