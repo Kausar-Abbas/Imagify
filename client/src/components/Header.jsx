@@ -1,8 +1,21 @@
-import React from "react";
+import React, { useContext } from "react";
 import { assets } from "../assets/assets";
 import { motion } from "motion/react";
+import { useNavigate } from "react-router-dom";
+import { AppContext } from "../context/AppContex";
 
 const Header = () => {
+  const { user, setShowLogin } = useContext(AppContext);
+  const navigate = useNavigate();
+
+  const onClickHandler = () => {
+    if (user) {
+      navigate("/result");
+    } else {
+      setShowLogin(true);
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0.2, y: 100 }}
@@ -40,6 +53,7 @@ const Header = () => {
       </motion.p>
 
       <motion.button
+        onClick={onClickHandler}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.8 }}
